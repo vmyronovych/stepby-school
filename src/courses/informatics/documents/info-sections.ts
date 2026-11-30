@@ -171,6 +171,10 @@ export function composeInfoDocuments(
       const say = s.say
         ? `<div class="inf-say"><b>${esc(s.say.l)}</b>${s.say.t}</div>`
         : '';
+      const sample = s.sample
+        ? `<div class="inf-sample"><div class="inf-lbl">${esc(s.sample.label)}</div>
+          <div class="inf-sample-text"><h4>${esc(s.sample.title)}</h4>${s.sample.paragraphs.map((paragraph) => '<p>' + esc(paragraph) + '</p>').join('')}</div></div>`
+        : '';
       let link = '';
       if (s.show) {
         const [name, pr] = s.show.split(':'),
@@ -183,7 +187,7 @@ export function composeInfoDocuments(
       return `<div class="inf-step" id="${id(k)}-${i + 1}">
         <div class="inf-clock"><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div>
         <div class="inf-sbody"><h3>${esc(s.h)}${tag}</h3>
-          <ul>${(s.b || []).map((x) => '<li>' + x + '</li>').join('')}</ul>${say}${link}</div></div>`;
+          <ul>${(s.b || []).map((x) => '<li>' + x + '</li>').join('')}</ul>${say}${sample}${link}</div></div>`;
     };
 
     const lessonHtml = (k: number) => {

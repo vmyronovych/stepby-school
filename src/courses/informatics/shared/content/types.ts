@@ -22,6 +22,7 @@ export interface LessonStage {
   show?: string;
   b?: string[];
   say?: { l: string; t: string };
+  sample?: { label: string; title: string; paragraphs: string[] };
 }
 export interface LessonPlan {
   goal: string;
