@@ -6,6 +6,9 @@ import { KeyboardEngine, KeyboardProjector } from '../tools/keyboard';
 import { WindowsEngine, WindowsProjector } from '../tools/windows';
 import { PaintWorkshop } from '../tools/paint';
 import { paintTopic } from '../course';
+import type { InfoDocumentSection } from '../documents';
+import { SampleLessonNotes } from './SampleLessonNotes';
+
 export const informaticsDocumentContent: DocumentContentRenderer = ({
   topic,
   section,
@@ -43,5 +46,8 @@ export const informaticsDocumentContent: DocumentContentRenderer = ({
         />
       </ContentSlot>
     );
+  const { samples }: InfoDocumentSection = section;
+  if (samples?.size)
+    return <SampleLessonNotes html={section.html} samples={samples} />;
   return undefined;
 };

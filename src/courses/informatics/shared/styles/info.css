@@ -82,3 +82,13 @@
 .inf-used a:hover{background:var(--primary-l)}
 .inf-used a b{color:var(--acc-d);min-width:64px}
 .inf-used a small{color:var(--muted)}
+
+/* Текстовий зразок у конспекті та на проєкторі */
+.inf-sample-controls{margin-top:10px}
+.inf-sample-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ink);background:var(--card)}
+.inf-sample-screen{height:100%;overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);display:flex;flex-direction:column}
+.inf-sample-toolbar{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px 16px;background:var(--card)}
+.inf-projected-text{width:min(100%,54ch);margin:auto;padding:0 clamp(16px,4vw,64px) 1em;font-size:clamp(21px,min(3.2vw,4.6vh),52px);line-height:1.4;overflow-wrap:break-word}
+.inf-projected-text h4{margin:0 0 .65em;font-size:1.2em;line-height:1.2}
+.robo-body .inf-projected-text p{margin:0}
+.robo-body .inf-projected-text p+p{margin-top:.45em}
