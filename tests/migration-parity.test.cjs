@@ -32,6 +32,7 @@ test('the 23 preserved documents and reviewed lesson catalog match their baselin
       .filter(
         ([id]) =>
           ![
+            'inf3-paint',
             'media-truth',
             'media-publishing',
             'media-games',
@@ -78,6 +79,7 @@ test('the 23 preserved documents and reviewed lesson catalog match their baselin
         (topic) =>
           topic.cls !== 'media' &&
           ![
+            'paint',
             'radian',
             'web-page',
             'text-formatting',

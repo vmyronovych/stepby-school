@@ -79,6 +79,7 @@ test('document IDs, lesson text, static SVG, anchors and projector metadata matc
       .filter(
         (id) =>
           ![
+            'inf3-paint',
             'geometry-vectors',
             'geometry-vector-scaling',
             'geometry-scalar-product',

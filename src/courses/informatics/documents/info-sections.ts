@@ -7,6 +7,7 @@ import { projectorMetadata } from '../shared/content/projectors';
 import type { InfoGrade, LessonStage } from '../shared/content/types';
 import type { NitSegment } from './nit';
 import { downloadNit } from './nit';
+import { paintTopic } from '../course';
 
 export interface InfoDocumentServices extends Pick<
   CourseLinks,
@@ -273,5 +274,8 @@ export function composeInfoDocuments(
         t.chips = [...new Set(used.map((u) => u.n))].map((k) => 'урок ' + k);
     }
   }
-  return DOCS;
+  return {
+    ...DOCS,
+    [paintTopic.doc]: { title: paintTopic.title, app: true, html: '' },
+  };
 }
