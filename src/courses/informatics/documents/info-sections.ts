@@ -4,7 +4,11 @@ import type { Catalog, CourseLinks } from '../../../types';
 import { INFO, infoDate, infoDateShort, infoPlural } from './info';
 import type { ProjectorMetadata } from '../shared/content/projectors';
 import { projectorMetadata } from '../shared/content/projectors';
-import type { InfoGrade, LessonStage } from '../shared/content/types';
+import type {
+  InfoGrade,
+  LessonStage,
+  LessonTextSample,
+} from '../shared/content/types';
 import type { NitSegment } from './nit';
 import { downloadNit } from './nit';
 import { paintTopic } from '../course';
@@ -17,7 +21,11 @@ export interface InfoDocumentServices extends Pick<
   notify(message: string): void;
 }
 
-interface CachedDocument extends DocumentSection {
+export interface InfoDocumentSection extends DocumentSection {
+  samples?: ReadonlyMap<string, LessonTextSample>;
+}
+
+interface CachedDocument extends InfoDocumentSection {
   _h(): string;
 }
 
@@ -39,7 +47,7 @@ export function composeInfoDocuments(
   DB: Catalog,
   services: InfoDocumentServices,
   screens: Readonly<Record<string, ProjectorMetadata>> = projectorMetadata,
-): Record<string, DocumentSection> {
+): Record<string, InfoDocumentSection> {
   const DOCS: Record<string, CachedDocument> = {};
   const docTopicFor = (id: string) =>
     DB.topics.find((topic) => topic.doc === id) || null;
@@ -55,9 +63,10 @@ export function composeInfoDocuments(
     const G = INFO[g],
       n = g.slice(1),
       id = (s: string | number) => 'inf' + n + '-' + s;
+    const stageId = (lesson: number, step: number) => id(lesson) + '-' + step;
     const semOf = (k: number) => (k < INFO.s2 ? 's1' : 's2');
     const lessonHref = (k: number, step?: number) =>
-      hrefDoc(id(semOf(k)), id(k) + (step ? '-' + step : ''));
+      hrefDoc(id(semOf(k)), step ? stageId(k, step) : id(k));
 
     // де в конспектах цього класу відкривають схему
     const uses = (sc: string) => {
@@ -168,12 +177,14 @@ export function composeInfoDocuments(
       const tag = s.tag
         ? `<span class="inf-tag${s.tag.includes('журнал') ? ' doc' : ''}">${esc(s.tag)}</span>`
         : '';
-      const say = s.say
-        ? `<div class="inf-say"><b>${esc(s.say.l)}</b>${s.say.t}</div>`
-        : '';
+      const callout = (label: string, html: string) =>
+        `<div class="inf-say"><b>${esc(label)}</b>${html}</div>`;
+      const say = s.say ? callout(s.say.l, s.say.t) : '';
       const sample = s.sample
-        ? `<div class="inf-sample"><div class="inf-lbl">${esc(s.sample.label)}</div>
-          <div class="inf-sample-text"><h4>${esc(s.sample.title)}</h4>${s.sample.paragraphs.map((paragraph) => '<p>' + esc(paragraph) + '</p>').join('')}</div></div>`
+        ? callout(
+            s.sample.label,
+            [s.sample.title, ...s.sample.paragraphs].map(esc).join('<br>'),
+          )
         : '';
       let link = '';
       if (s.show) {
@@ -184,7 +195,7 @@ export function composeInfoDocuments(
           link = `<a class="inf-toollink" href="${screenHref(name, pr)}" title="Відкрити схему; правою кнопкою — у новій вкладці">${sc.icon} ${esc(sc.title)}${ps ? ' · ' + esc(ps.label) : ''} <span class="arr">↗</span></a>`;
       }
       // b і say.t — навчальний текст із дозволеним інлайновим HTML
-      return `<div class="inf-step" id="${id(k)}-${i + 1}">
+      return `<div class="inf-step" id="${stageId(k, i + 1)}">
         <div class="inf-clock"><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div>
         <div class="inf-sbody"><h3>${esc(s.h)}${tag}</h3>
           <ul>${(s.b || []).map((x) => '<li>' + x + '</li>').join('')}</ul>${say}${sample}${link}</div></div>`;
@@ -227,7 +238,14 @@ export function composeInfoDocuments(
     };
 
     const semester = (sec: string, a: number, b: number) => {
+      const samples = new Map<string, LessonTextSample>();
+      for (let k = a; k <= b; k++) {
+        G.plans[k]?.steps.forEach(({ sample }, index) => {
+          if (sample) samples.set(stageId(k, index + 1), sample);
+        });
+      }
       DOCS[id(sec)] = {
+        samples,
         title:
           (sec === 's1' ? 'Конспекти · І семестр' : 'Конспекти · ІІ семестр') +
           ' · ' +

@@ -1,9 +1,16 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactPortal,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '../../../components/button';
 import { LegacyHtml } from '../../../components/legacy-html';
+import type { LessonTextSample } from '../shared/content/types';
 
-function SamplePresentation({ text }: { text: HTMLElement }) {
+function SamplePresentation({ sample }: { sample: LessonTextSample }) {
   const openerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
@@ -46,7 +53,7 @@ function SamplePresentation({ text }: { text: HTMLElement }) {
       </Button>
       <dialog
         className="inf-sample-dialog"
-        aria-label={text.querySelector('h4')?.textContent ?? undefined}
+        aria-label={sample.title}
         ref={dialogRef}
         onClose={() => openerRef.current?.focus({ preventScroll: true })}
         onCancel={(event) => {
@@ -60,30 +67,45 @@ function SamplePresentation({ text }: { text: HTMLElement }) {
               Закрити показ
             </Button>
           </div>
-          <LegacyHtml className="inf-projected-text" html={text.innerHTML} />
+          <div className="inf-projected-text">
+            <h4>{sample.title}</h4>
+            {sample.paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </dialog>
     </div>
   );
 }
 
-export function SampleLessonNotes({ html }: { html: string }) {
+export function SampleLessonNotes({
+  html,
+  samples,
+}: {
+  html: string;
+  samples: ReadonlyMap<string, LessonTextSample>;
+}) {
   const notesRef = useRef<HTMLDivElement>(null);
-  const [texts, setTexts] = useState<HTMLElement[]>([]);
+  const [controls, setControls] = useState<ReactPortal[]>([]);
   const notes = useMemo(() => <LegacyHtml html={html} />, [html]);
 
   useLayoutEffect(() => {
-    setTexts([
-      ...notesRef.current!.querySelectorAll<HTMLElement>('.inf-sample-text'),
-    ]);
-  }, [html]);
+    const portals: ReactPortal[] = [];
+    for (const [stageId, sample] of samples) {
+      const stage = notesRef.current?.querySelector(`#${stageId} .inf-sbody`);
+      if (stage)
+        portals.push(
+          createPortal(<SamplePresentation sample={sample} />, stage, stageId),
+        );
+    }
+    setControls(portals);
+  }, [html, samples]);
 
   return (
     <>
       <div ref={notesRef}>{notes}</div>
-      {texts.map((text) =>
-        createPortal(<SamplePresentation text={text} />, text.parentElement!),
-      )}
+      {controls}
     </>
   );
 }

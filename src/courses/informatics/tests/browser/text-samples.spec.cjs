@@ -25,19 +25,23 @@ for (const offline of [false, true]) {
       ? pathToFileURL(path.resolve('dist/index.html')).href
       : '/';
     await page.goto(url + lesson);
+    await expect(
+      page.getByRole('button', { name: 'На весь екран' }),
+    ).toHaveCount(samples.length);
     for (const { step, title, paragraphs } of samples) {
       const stage = page.locator('#inf4-12-' + step);
       const open = stage.getByRole('button', { name: 'На весь екран' });
-      const source = stage.locator('.inf-sample-text p');
-      await expect(source).toHaveCount(paragraphs);
+      const [, inlineTitle, ...source] = (
+        await stage.locator('.inf-say').innerText()
+      ).split('\n');
+      expect(inlineTitle).toBe(title);
+      expect(source).toHaveLength(paragraphs);
       await open.scrollIntoViewIfNeeded();
       const scrollY = await page.evaluate(() => window.scrollY);
       await open.click();
       const dialog = page.getByRole('dialog', { name: title });
       await expect(dialog.getByRole('heading', { name: title })).toBeVisible();
-      await expect(dialog.locator('p')).toHaveText(
-        await source.allTextContents(),
-      );
+      await expect(dialog.locator('p')).toHaveText(source);
       await expect
         .poll(() => page.evaluate(() => document.fullscreenElement?.className))
         .toBe('inf-sample-screen');
