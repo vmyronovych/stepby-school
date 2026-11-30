@@ -1,5 +1,16 @@
 import type { Course } from '../../types';
 import type { Topic, Subject } from '../../types';
+export const paintTopic = {
+  id: 'paint',
+  cls: '3a',
+  grades: [3],
+  subject: 'info',
+  doc: 'inf3-paint',
+  kind: 'tool',
+  icon: '🎨',
+  title: 'Майстерня Paint',
+  desc: 'Вибери улюбленця й намалюй його у Paint. Кожен крок показує, який інструмент узяти та що ним зробити.',
+} satisfies Topic;
 export const informaticsTopics: Topic[] = [
   {
     id: 'kb3',
@@ -53,6 +64,7 @@ export const informaticsTopics: Topic[] = [
     title: 'Windows на проєктор',
     desc: 'Навчальна копія Windows 10 і 11: робочий стіл, «Пуск», Провідник, файли й папки за правилами справжньої Windows.',
   },
+  paintTopic,
   {
     id: 'i4k',
     cls: '4a',

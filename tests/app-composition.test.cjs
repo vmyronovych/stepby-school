@@ -10,7 +10,7 @@ test('course imports do not register tools or documents; application startup is 
   assert.deepEqual(Object.keys(documents), []);
   initializeApplication();
   assert.equal(Object.keys(catalog.tools).length, 17);
-  assert.equal(Object.keys(documents).length, 54);
+  assert.equal(Object.keys(documents).length, 55);
   const definitions = Object.values(catalog.tools);
   const sections = Object.values(documents);
   initializeApplication();

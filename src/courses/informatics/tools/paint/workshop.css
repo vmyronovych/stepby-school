@@ -1,0 +1,317 @@
+.paint-workshop {
+  --pw-ink: #302e41;
+  --pw-plum: #6041a2;
+  --pw-line: #e3deeb;
+  --pw-paper: #fffdf9;
+  color: var(--pw-ink);
+  margin: 18px 0 5rem;
+}
+.paint-workshop .pw-shell {
+  overflow: hidden;
+  border: 1px solid var(--pw-line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 10px 32px #37334d0c;
+}
+.paint-workshop .pw-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--pw-line);
+}
+.paint-workshop .pw-picker > span {
+  font-weight: 700;
+}
+.paint-workshop .pw-picker nav,
+.paint-workshop .pw-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.paint-workshop a {
+  text-decoration: none;
+  color: inherit;
+}
+.paint-workshop button {
+  color: inherit;
+  font: inherit;
+}
+.paint-workshop .pw-picker a {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 4px 14px 4px 7px;
+  min-height: 44px;
+  border: 1px solid var(--pw-line);
+  border-radius: 12px;
+  font-weight: 650;
+}
+.paint-workshop .pw-picker a[aria-current],
+.paint-workshop .pw-thumbnails a[aria-current] {
+  background: #f5f1fc;
+  border-color: var(--pw-plum);
+  box-shadow: inset 0 0 0 1px var(--pw-plum);
+}
+.paint-workshop .pw-picker svg {
+  width: 43px;
+  height: 34px;
+}
+.paint-workshop .pw-split,
+.paint-workshop .pw-overview-detail {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+}
+.paint-workshop .pw-board {
+  position: relative;
+  margin: 0;
+  background-color: var(--pw-paper);
+  background-image: radial-gradient(#d7cfc4 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: center;
+  min-height: 310px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 34px 18px 20px;
+}
+.paint-workshop .pw-board figcaption {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  background: var(--pw-paper);
+  padding: 2px 8px;
+  border-radius: 5px;
+  color: #655a51;
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+.paint-workshop .pw-board .pw-portrait {
+  display: block;
+  width: min(80%, 360px);
+}
+.paint-workshop .pw-instruction {
+  padding: clamp(20px, 3vw, 40px);
+  align-self: center;
+  display: grid;
+  gap: 15px;
+  justify-items: start;
+  min-width: 0;
+}
+.paint-workshop .pw-count {
+  color: var(--pw-plum);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.paint-workshop .pw-instruction h2 {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  line-height: 1.13;
+  color: var(--pw-ink);
+  margin: 7px 0 14px;
+}
+.paint-workshop .pw-instruction p {
+  margin: 12px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 50ch;
+}
+.paint-workshop .pw-tool {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #594489;
+  border-radius: 7px;
+  background: #efeaf8;
+  padding: 5px 9px;
+  font-weight: 650;
+}
+.paint-workshop .pw-actions a,
+.paint-workshop .pw-actions button,
+.paint-workshop .pw-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 17px;
+  border: 1px solid var(--pw-line);
+  border-radius: 9px;
+  font-weight: 650;
+}
+.paint-workshop .pw-actions .pw-next {
+  color: #fff;
+  background: var(--pw-plum);
+  border-color: var(--pw-plum);
+}
+.paint-workshop .pw-actions button:disabled {
+  color: #87818d;
+  cursor: default;
+}
+.paint-workshop .pw-hint,
+.paint-workshop .pw-fill-help summary {
+  color: var(--pw-plum);
+  cursor: pointer;
+}
+.paint-workshop .pw-hint[aria-pressed='true'] {
+  background: #f5f1fc;
+}
+.paint-workshop .pw-thumbnails {
+  list-style: none;
+  margin: 0;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  border-top: 1px solid var(--pw-line);
+}
+.paint-workshop .pw-thumbnails a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 2px;
+  border-radius: 10px;
+  border: 1px solid var(--pw-line);
+  padding: 5px 5px 7px;
+}
+.paint-workshop .pw-thumbnails svg {
+  display: block;
+  width: 100%;
+  height: 55px;
+}
+.paint-workshop .pw-thumb-label {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1.25;
+  font-size: 0.77rem;
+}
+.paint-workshop .pw-thumb-label b {
+  color: var(--pw-plum);
+}
+.paint-workshop .pw-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--pw-line);
+}
+.paint-workshop.pw-compare .pw-instruction {
+  border-top: 1px solid var(--pw-line);
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+.paint-workshop.pw-compare .pw-actions {
+  grid-column: 2;
+  grid-row: 1;
+}
+.paint-workshop.pw-compare .pw-instruction p {
+  max-width: 72ch;
+}
+.paint-workshop.pw-overview .pw-thumbnails {
+  border-top: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 18px;
+  gap: 12px;
+}
+.paint-workshop.pw-overview .pw-thumbnails svg {
+  height: 85px;
+}
+.paint-workshop.pw-overview .pw-thumb-label {
+  font-size: 0.9rem;
+  padding: 4px;
+}
+.paint-workshop .pw-overview-detail {
+  border-top: 1px solid var(--pw-line);
+  grid-template-columns: 1fr 2fr;
+}
+.paint-workshop .pw-overview-detail .pw-board {
+  min-height: 180px;
+}
+.paint-workshop .pw-switcher {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px;
+  white-space: nowrap;
+  border-radius: 32px;
+  color: #fff;
+  background: #302e41;
+  box-shadow: 0 4px 16px #28233538;
+}
+.paint-workshop .pw-switcher span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #d6d0e1;
+}
+.paint-workshop .pw-switcher b {
+  color: #fff;
+}
+.paint-workshop .pw-switcher button {
+  width: 42px;
+  min-height: 42px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+}
+.paint-workshop .pw-switcher button:hover {
+  background: #514a62;
+}
+.paint-workshop :is(a, button, summary):focus-visible {
+  outline: 3px solid #397fb5;
+  outline-offset: 2px;
+}
+@media (max-width: 750px) {
+  .paint-workshop .pw-split,
+  .paint-workshop .pw-overview-detail {
+    grid-template-columns: 1fr;
+  }
+  .paint-workshop .pw-board {
+    min-height: 200px;
+  }
+  .paint-workshop .pw-board .pw-portrait {
+    max-height: 200px;
+  }
+  .paint-workshop .pw-picker {
+    padding: 12px;
+    gap: 8px 14px;
+  }
+  .paint-workshop .pw-thumbnails,
+  .paint-workshop.pw-overview .pw-thumbnails {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .paint-workshop .pw-pair .pw-board {
+    min-height: 145px;
+    padding: 32px 4px 8px;
+  }
+  .paint-workshop .pw-pair .pw-board .pw-portrait {
+    width: 100%;
+  }
+  .paint-workshop.pw-compare .pw-instruction {
+    grid-template-columns: 1fr;
+  }
+  .paint-workshop.pw-compare .pw-actions {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+@media (max-width: 450px) {
+  .paint-workshop .pw-picker {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .paint-workshop .pw-thumbnails,
+  .paint-workshop.pw-overview .pw-thumbnails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media print {
+  .paint-workshop .pw-switcher {
+    display: none;
+  }
+}

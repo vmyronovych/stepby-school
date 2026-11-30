@@ -28,7 +28,7 @@ for (const [width, base] of [
     await expect(page.locator('.course-groups a.card')).toHaveCount(6);
     await expect(
       page.locator(
-        'a.card[href="#/3a/info/kb3"],a.card[href="#/4a/info/win4"]',
+        'a.card[href="#/3a/info/kb3"],a.card[href="#/4a/info/win4"],a.card[href="#/3a/info/paint"]',
       ),
     ).toHaveCount(0);
     await nav.getByRole('link', { name: 'Інструменти', exact: true }).click();
@@ -36,7 +36,7 @@ for (const [width, base] of [
     await expect(
       nav.getByRole('link', { name: 'Інструменти', exact: true }),
     ).toHaveAttribute('aria-current', 'page');
-    await expect(page.locator('#app a.card')).toHaveCount(2);
+    await expect(page.locator('#app a.card')).toHaveCount(3);
     await expect(page.locator('.course-groups')).toHaveCount(0);
     await expect(page).toHaveTitle('Інструменти · Інформатика — StepBy School');
     await page.screenshot({
@@ -54,7 +54,12 @@ for (const [width, base] of [
       '4 клас',
     ]);
     await page.goForward();
-    await expect(page.locator('#app a.card')).toHaveCount(2);
+    await expect(page.locator('#app a.card')).toHaveCount(3);
+    await page.locator('a.card[href="#/3a/info/paint"]').click();
+    await expect(page.getByRole('heading', { name: 'Майстерня Paint' })).toBeVisible();
+    await page.getByRole('link', { name: 'Далі →' }).click();
+    await expect(page).toHaveURL(/#\/3a\/info\/paint\/cat-2$/);
+    await nav.getByRole('link', { name: 'Інструменти', exact: true }).click();
     await page.locator('a.card[href="#/3a/info/kb3"]').click();
     await expect(page.locator('.kbx')).toBeVisible();
     await expect(
