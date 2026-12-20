@@ -6,11 +6,31 @@ import {
   type ReactPortal,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { Button } from '../../../components/button';
+import { Button, LinkButton } from '../../../components/button';
 import { LegacyHtml } from '../../../components/legacy-html';
-import type { LessonTextSample } from '../shared/content/types';
+import type { LessonSample } from '../shared/content/types';
 
-function SamplePresentation({ sample }: { sample: LessonTextSample }) {
+function ProjectedSample({ sample }: { sample: LessonSample }) {
+  if ('preview' in sample)
+    return (
+      <img className="inf-sample-page" src={sample.preview} alt={sample.alt} />
+    );
+  const isFile = 'lines' in sample;
+  return (
+    <div
+      className={
+        isFile ? 'inf-projected-text inf-notepad' : 'inf-projected-text'
+      }
+    >
+      <h4>{sample.title}</h4>
+      {(isFile ? sample.lines : sample.paragraphs).map((line, index) => (
+        <p key={index}>{line}</p>
+      ))}
+    </div>
+  );
+}
+
+function SamplePresentation({ sample }: { sample: LessonSample }) {
   const openerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
@@ -43,6 +63,9 @@ function SamplePresentation({ sample }: { sample: LessonTextSample }) {
 
   return (
     <div className="inf-sample-controls noprint">
+      {'filename' in sample && (
+        <strong className="inf-file-label">{sample.label}</strong>
+      )}
       <Button
         small
         variant="gray"
@@ -51,6 +74,23 @@ function SamplePresentation({ sample }: { sample: LessonTextSample }) {
       >
         На весь екран
       </Button>
+      {'filename' in sample && (
+        <LinkButton
+          small
+          variant="ghost"
+          download={sample.filename}
+          href={
+            'href' in sample
+              ? sample.href
+              : 'data:text/plain;charset=utf-8,' +
+                encodeURIComponent(
+                  '\uFEFF' + sample.lines.join('\r\n') + '\r\n',
+                )
+          }
+        >
+          Завантажити {sample.filename.split('.').pop()?.toUpperCase()}
+        </LinkButton>
+      )}
       <dialog
         className="inf-sample-dialog"
         aria-label={sample.title}
@@ -67,12 +107,7 @@ function SamplePresentation({ sample }: { sample: LessonTextSample }) {
               Закрити показ
             </Button>
           </div>
-          <div className="inf-projected-text">
-            <h4>{sample.title}</h4>
-            {sample.paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </div>
+          <ProjectedSample sample={sample} />
         </div>
       </dialog>
     </div>
@@ -84,7 +119,7 @@ export function SampleLessonNotes({
   samples,
 }: {
   html: string;
-  samples: ReadonlyMap<string, LessonTextSample>;
+  samples: ReadonlyMap<string, LessonSample>;
 }) {
   const notesRef = useRef<HTMLDivElement>(null);
   const [controls, setControls] = useState<ReactPortal[]>([]);

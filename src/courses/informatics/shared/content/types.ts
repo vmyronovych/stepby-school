@@ -14,11 +14,14 @@ export interface KtpLesson {
   line: string;
   res: string;
 }
-export interface LessonTextSample {
+export type LessonSample = {
   label: string;
   title: string;
-  paragraphs: string[];
-}
+} & (
+  | { paragraphs: string[] }
+  | { filename: string; lines: string[] }
+  | { filename: string; href: string; preview: string; alt: string }
+);
 export interface LessonStage {
   t: string;
   d: string;
@@ -27,7 +30,7 @@ export interface LessonStage {
   show?: string;
   b?: string[];
   say?: { l: string; t: string };
-  sample?: LessonTextSample;
+  sample?: LessonSample;
 }
 export interface LessonPlan {
   goal: string;

@@ -7,7 +7,7 @@ import { projectorMetadata } from '../shared/content/projectors';
 import type {
   InfoGrade,
   LessonStage,
-  LessonTextSample,
+  LessonSample,
 } from '../shared/content/types';
 import type { NitSegment } from './nit';
 import { downloadNit } from './nit';
@@ -22,7 +22,7 @@ export interface InfoDocumentServices extends Pick<
 }
 
 export interface InfoDocumentSection extends DocumentSection {
-  samples?: ReadonlyMap<string, LessonTextSample>;
+  samples?: ReadonlyMap<string, LessonSample>;
 }
 
 interface CachedDocument extends InfoDocumentSection {
@@ -180,12 +180,13 @@ export function composeInfoDocuments(
       const callout = (label: string, html: string) =>
         `<div class="inf-say"><b>${esc(label)}</b>${html}</div>`;
       const say = s.say ? callout(s.say.l, s.say.t) : '';
-      const sample = s.sample
-        ? callout(
-            s.sample.label,
-            [s.sample.title, ...s.sample.paragraphs].map(esc).join('<br>'),
-          )
-        : '';
+      const sample =
+        s.sample && 'paragraphs' in s.sample
+          ? callout(
+              s.sample.label,
+              [s.sample.title, ...s.sample.paragraphs].map(esc).join('<br>'),
+            )
+          : '';
       let link = '';
       if (s.show) {
         const [name, pr] = s.show.split(':'),
@@ -238,7 +239,7 @@ export function composeInfoDocuments(
     };
 
     const semester = (sec: string, a: number, b: number) => {
-      const samples = new Map<string, LessonTextSample>();
+      const samples = new Map<string, LessonSample>();
       for (let k = a; k <= b; k++) {
         G.plans[k]?.steps.forEach(({ sample }, index) => {
           if (sample) samples.set(stageId(k, index + 1), sample);
